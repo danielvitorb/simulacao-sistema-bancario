@@ -11,36 +11,49 @@ public class Funcionalidades {
 		
 		System.out.println("Bem vindo ao ByteBank!");
 		while (opcao != 7) {
-			func.mostrarMenu();
-			opcao = leitor.nextInt();
-			switch (opcao) {
-				case 1:
-					func.criarConta(listaDeContas);
-					break;
-				
-				case 2:
-					func.realizarDeposito(listaDeContas);
-					break;
+			try {
+				func.mostrarMenu();
+				opcao = leitor.nextInt();
+				leitor.nextLine();
+				switch (opcao) {
+					case 1:
+						func.criarConta(listaDeContas);
+						break;
 					
-				case 3:
-					func.realizarSaque(listaDeContas);
-					break;
-					
-				case 4:
-					break;
-					
-				case 5:
-					break;
-					
-				case 6:
-					break;
-					
-				case 7:
-					break;
-					
-				default:
-					break;
+					case 2:
+						func.realizarDeposito(listaDeContas);
+						break;
+						
+					case 3:
+						func.realizarSaque(listaDeContas);
+						break;
+						
+					case 4:
+						func.realizarTransferencia(listaDeContas);
+						break;
+						
+					case 5:
+						func.listarContas(listaDeContas);
+						break;
+						
+					case 6:
+						func.calcularTotalDeTributos(listaDeContas);
+						break;
+						
+					case 7:
+						System.out.println("Obrigado e tenha um bom dia!");
+						break;
+						
+					default:
+						System.out.println("Entrada inválida! Por favor, escolha uma opção de 1 a 7.");
+						break;
+				}
+			} catch(InputMismatchException e) {
+				System.out.println("Entrada inválida! Por favor, escolha uma opção de 1 a 7.");
+				leitor.next();
+		        opcao = 0;
 			}
+			
 		}
 		leitor.close();
 	}
@@ -64,32 +77,57 @@ public class Funcionalidades {
 		System.out.println("Qual o seu nome?");
 		nome = leitor.nextLine();
 		
-		System.out.println("Qual tipo de conta você deseja criar? (Digite 'c' para Conta Corrente ou 'p' para conta poupança)");
-		tipo = leitor.nextLine();
-		
-		if (tipo.equalsIgnoreCase("c")) {
-			ContaCorrente novaConta = new ContaCorrente(nome);
-			contas.add(novaConta);
+		while (!valido) {
+			System.out.println("Qual tipo de conta você deseja criar? (Digite 'c' para Conta Corrente ou 'p' para Conta Poupança)");
+			tipo = leitor.nextLine();
 			
-		} else if (tipo.equalsIgnoreCase("p")) {
-			ContaPoupanca novaConta = new ContaPoupanca(nome);
-			contas.add(novaConta);
-			
+			if (tipo.equalsIgnoreCase("c")) {
+				ContaCorrente novaConta = new ContaCorrente(nome);
+				contas.add(novaConta);
+				System.out.println("Parabéns, " + nome + "! Sua Conta Corrente de número " + novaConta.getNumero() + " foi criada com sucesso!");
+				valido = true;
+			} else if (tipo.equalsIgnoreCase("p")) {
+				ContaPoupanca novaConta = new ContaPoupanca(nome);
+				contas.add(novaConta);
+				System.out.println("Parabéns, " + nome + "! Sua Conta Poupança de número " + novaConta.getNumero() + " foi criada com sucesso!");
+				valido = true;
+			} else {
+				System.out.println("Por favor, digite 'c' para Conta Corrente ou 'p' para Conta Poupança");
+				System.out.println();
+			}
 		}
-		leitor.close();
 	}
 	
 	public void realizarDeposito(ArrayList<Conta> contas) {
 		Scanner leitor = new Scanner(System.in);
-		int numeroDaConta;
-		double valor;
-		boolean depositou = false;
+		int numeroDaConta = 0;
+		double valor = 0;
+		boolean depositou = false, nConta = false, valorValido = false;
 		
-		System.out.println("Qual o número da conta que você deseja depositar?");
-		numeroDaConta = leitor.nextInt();
+		while (!nConta) {
+			try {
+				System.out.println("Qual o número da conta que você deseja depositar?");
+				numeroDaConta = leitor.nextInt();
+				nConta = true;
+			} catch(InputMismatchException e) {
+				System.out.println("Digite um número de conta válido. (número inteiro)");
+				System.out.println();
+				leitor.next();
+			}
+		}
 		
-		System.out.println("Qual o valor a ser depositado?");
-		valor = leitor.nextDouble();
+		while(!valorValido) {
+			try {
+				System.out.println("Qual o valor a ser depositado?");
+				valor = leitor.nextDouble();
+				valorValido = true;
+			} catch(InputMismatchException e) {
+				System.out.println("Por favor, digite um valor número para depositar.");
+				System.out.println();
+				leitor.next();
+			}
+		}
+		
 		
 		if (valor <= 0) {
 			System.out.println("Só é possível depositar valores positivos.");
@@ -99,14 +137,15 @@ public class Funcionalidades {
 					contas.get(i).depositar(valor);
 					depositou = true;
 					System.out.println("Depósito de R$" + valor + " na conta " + numeroDaConta + " realizado com sucesso.");
+					System.out.println();
 					return;
 				}
 			}
 			if (!depositou) {
 				System.out.println("Não existe conta de número " + numeroDaConta + ". Depósito falhou.");
+				System.out.println();
 			}
 		}
-		leitor.close();
 	}
 	
 	public void realizarSaque(ArrayList<Conta> contas) {
@@ -134,11 +173,10 @@ public class Funcionalidades {
 				System.out.println("Não existe conta de número " + numeroDaConta + ". Saque falhou.");
 			}
 		}
-		leitor.close();
 	}
 	
 	public void realizarTransferencia(ArrayList<Conta> contas) {
-		int nOrigem, nDestino, origem = 0, destino = 0;
+		int nOrigem, nDestino, origem = -1, destino = -1;
 		double valor;
 		Scanner leitor = new Scanner(System.in);
 		
@@ -163,11 +201,11 @@ public class Funcionalidades {
 				}
 			}
 			
-			if (origem == 0 && destino == 0) {
+			if (origem == -1 && destino == -1) {
 				System.out.println("Não existem as contas de número " + nOrigem + " e " + nDestino);
-			} else if (origem == 0) {
+			} else if (origem == -1) {
 				System.out.println("A conta de origem (" + nOrigem + ") não existe.");
-			} else if (destino == 0) {
+			} else if (destino == -1) {
 				System.out.println("A conta de destino (" + nDestino + ") não existe.");
 			} else {
 				if (contas.get(origem).transferir(valor, true)) {
@@ -176,5 +214,33 @@ public class Funcionalidades {
 				}
 			}
 		}
+	}
+	
+	public void listarContas(ArrayList<Conta> contas) {
+		for (Conta conta : contas) {
+			System.out.println("Número da conta: " + conta.getNumero());
+			System.out.println("Nome do cliente: " + conta.getCliente());
+			System.out.println("Saldo: R$" + conta.getSaldo());
+			System.out.print("Tipo de conta: ");
+			if (conta instanceof ITributavel) {
+				System.out.println("Conta Corrente");
+			} else {
+				System.out.println("Conta Poupança");
+			}
+			System.out.println();
+		}
+	}
+	
+	public void calcularTotalDeTributos(ArrayList<Conta> contas) {
+		double totalTributos = 0.0;
+		for (Conta conta : contas) {
+			if (conta instanceof ITributavel) {
+				ITributavel contaTributavel = (ITributavel) conta;
+				totalTributos += contaTributavel.calculaTributos();
+			}
+		}
+		System.out.println("\n========================================");
+		System.out.println("Total de tributos a recolher: R$ " + totalTributos);
+		System.out.println("========================================");
 	}
 }
