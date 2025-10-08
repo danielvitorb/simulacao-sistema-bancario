@@ -170,7 +170,10 @@ public class Funcionalidades {
 			} else if (destino == 0) {
 				System.out.println("A conta de destino (" + nDestino + ") não existe.");
 			} else {
-				contas.get(origem).transferir(valor);
+				if (contas.get(origem).transferir(valor, true)) {
+					contas.get(destino).transferir(valor, false);
+					System.out.println("Transferência da conta " + nOrigem + " para a conta " + nDestino + " no valor de R$" + valor + " realizada com sucesso!");
+				}
 			}
 		}
 	}

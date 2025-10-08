@@ -18,7 +18,7 @@ public abstract class Conta {
 	
 	public abstract void sacar(double valor);
 	
-	public abstract boolean transferir(double valor);
+	public abstract boolean transferir(double valor, boolean origem);
 	
 	public int getNumero() {
 		return this.numero;

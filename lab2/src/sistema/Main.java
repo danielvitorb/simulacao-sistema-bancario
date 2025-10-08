@@ -3,8 +3,8 @@ package sistema;
 public class Main {
 
 	public static void main(String[] args) {
-		// TODO Auto-generated method stub
-
+		Funcionalidades func = new Funcionalidades();
+		func.executarMenu(func);
 	}
 
 }

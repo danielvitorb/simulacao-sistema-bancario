@@ -14,12 +14,17 @@ public class ContaPoupanca extends Conta{
 		}
 	}
 	
-	public boolean transferir(double valor) {
-		if (this.saldo < valor) {
-			System.out.println("Saldo insuficiente, não é possível transferir esse valor.");
-			return false;
+	public boolean transferir(double valor, boolean origem) {
+		if (origem) {
+			if (this.saldo < valor) {
+				System.out.println("Saldo insuficiente, não é possível transferir esse valor.");
+				return false;
+			} else {
+				this.saldo -= valor;
+				return true;
+			}
 		} else {
-			this.saldo -= valor;
+			this.saldo += valor;
 			return true;
 		}
 	}
