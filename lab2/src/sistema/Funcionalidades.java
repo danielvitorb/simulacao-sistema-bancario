@@ -41,7 +41,7 @@ public class Funcionalidades {
 						break;
 						
 					case 7:
-						System.out.println("Obrigado e tenha um bom dia!");
+						System.out.println("Obrigado e volte sempre ao ByteBank!");
 						break;
 						
 					default:
@@ -196,18 +196,47 @@ public class Funcionalidades {
 	}
 	
 	public void realizarTransferencia(ArrayList<Conta> contas) {
-		int nOrigem, nDestino, origem = -1, destino = -1;
-		double valor;
+		int nOrigem = 0, nDestino = 0, origem = -1, destino = -1;
+		double valor = 0;
 		Scanner leitor = new Scanner(System.in);
+		boolean origemV = false, destinoV = false, valorV = false;
 		
-		System.out.println("Qual a conta de origem?");
-		nOrigem = leitor.nextInt();
+		while (!origemV) {
+			try {
+				System.out.println("Qual o número da conta de origem?");
+				nOrigem = leitor.nextInt();
+				origemV = true;
+			} catch(InputMismatchException e) {
+				System.out.println("Digite um número de conta válido. (número inteiro)");
+				System.out.println();
+				leitor.next();
+			}
+		}
 		
-		System.out.println("Qual a conta de destino?");
-		nDestino = leitor.nextInt();
+		while (!destinoV) {
+			try {
+				System.out.println("Qual o número da conta de destino?");
+				nDestino = leitor.nextInt();
+				destinoV = true;
+			}catch(InputMismatchException e) {
+				System.out.println("Digite um número de conta válido. (número inteiro)");
+				System.out.println();
+				leitor.next();
+			}
+		}
 		
-		System.out.println("Qual o valor a ser transferido?");
-		valor = leitor.nextDouble();
+		while(!valorV) {
+			try {
+				System.out.println("Qual o valor a ser transferido?");
+				valor = leitor.nextDouble();
+				valorV = true;
+			}catch(InputMismatchException e) {
+				System.out.println("Digite um valor numérico para transferir.");
+				System.out.println();
+				leitor.next();
+			}
+		}
+		
 		
 		if (valor <= 0) {
 			System.out.println("Só é possível transferir valores positivos.");
