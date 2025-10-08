@@ -122,7 +122,7 @@ public class Funcionalidades {
 				valor = leitor.nextDouble();
 				valorValido = true;
 			} catch(InputMismatchException e) {
-				System.out.println("Por favor, digite um valor número para depositar.");
+				System.out.println("Por favor, digite um valor numerico para depositar.");
 				System.out.println();
 				leitor.next();
 			}
@@ -149,16 +149,35 @@ public class Funcionalidades {
 	}
 	
 	public void realizarSaque(ArrayList<Conta> contas) {
-		int numeroDaConta;
-		double valor;
+		int numeroDaConta = 0;
+		double valor = 0;
 		Scanner leitor = new Scanner(System.in);
-		boolean sacou = false;
+		boolean sacou = false, nValido = false, valorValido = false;
 		
-		System.out.println("Qual o número da conta que você deseja sacar?");
-		numeroDaConta = leitor.nextInt();
+		while(!nValido) {
+			try {
+				System.out.println("Qual o número da conta que você deseja sacar?");
+				numeroDaConta = leitor.nextInt();
+				nValido = true;
+			} catch (InputMismatchException e){
+				System.out.println("Digite um número de conta válido. (número inteiro)");
+				System.out.println();
+				leitor.next();
+			}
+		}
 		
-		System.out.println("Qual o valor a ser sacado?");
-		valor = leitor.nextDouble();
+		while(!valorValido) {
+			try {
+				System.out.println("Qual o valor a ser sacado?");
+				valor = leitor.nextDouble();
+				valorValido = true;
+			} catch(InputMismatchException e) {
+				System.out.println("Por favor, digite um valor numerico para sacar.");
+				System.out.println();
+				leitor.next();
+			}
+		}
+		
 		
 		if (valor <= 0) {
 			System.out.println("Só é possível sacar valores positivos.");
@@ -171,6 +190,7 @@ public class Funcionalidades {
 			}
 			if (!sacou) {
 				System.out.println("Não existe conta de número " + numeroDaConta + ". Saque falhou.");
+				System.out.println();
 			}
 		}
 	}
