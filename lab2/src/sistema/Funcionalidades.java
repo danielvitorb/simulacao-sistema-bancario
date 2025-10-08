@@ -86,10 +86,12 @@ public class Funcionalidades {
 				contas.add(novaConta);
 				System.out.println("Parabéns, " + nome + "! Sua Conta Corrente de número " + novaConta.getNumero() + " foi criada com sucesso!");
 				valido = true;
+				System.out.println();
 			} else if (tipo.equalsIgnoreCase("p")) {
 				ContaPoupanca novaConta = new ContaPoupanca(nome);
 				contas.add(novaConta);
 				System.out.println("Parabéns, " + nome + "! Sua Conta Poupança de número " + novaConta.getNumero() + " foi criada com sucesso!");
+				System.out.println();
 				valido = true;
 			} else {
 				System.out.println("Por favor, digite 'c' para Conta Corrente ou 'p' para Conta Poupança");
@@ -260,6 +262,7 @@ public class Funcionalidades {
 				if (contas.get(origem).transferir(valor, true)) {
 					contas.get(destino).transferir(valor, false);
 					System.out.println("Transferência da conta " + nOrigem + " para a conta " + nDestino + " no valor de R$" + valor + " realizada com sucesso!");
+					System.out.println();
 				}
 			}
 		}
